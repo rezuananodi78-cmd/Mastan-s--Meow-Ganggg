@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mastan's Mewo Gang</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+  /* Reset */
+  * {
+    margin:0; padding:0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  header {
+    background: rgba(72, 49, 212, 0.9);
+    color: white;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(72,49,212,0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  header h1 {
+    font-weight: 700;
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+  }
+  header p {
+    margin-top: 6px;
+    font-weight: 400;
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 20px 80px; /* bottom space for footer */
+    flex-grow: 1;
+  }
+
+  /* Add product form */
+  #addProductForm {
+    background: rgba(255 255 255 / 0.85);
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.25);
+    margin-bottom: 40px;
+    backdrop-filter: blur(8px);
+  }
+  #addProductForm h2 {
+    color: #4831d4;
+    margin-bottom: 15px;
+  }
+  #addProductForm label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  #addProductForm input, #addProductForm textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  #addProductForm input:focus, #addProductForm textarea:focus {
+    border-color: #6c63ff;
+    outline: none;
+  }
+  #addProductForm button {
+    background: #6c63ff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  #addProductForm button:hover {
+    background: #4831d4;
+  }
+
+  /* Products grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 20px;
+  }
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgb(108 99 255 / 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 180px;
+    background: #ddd center/cover no-repeat;
+  }
+
+  .product-info {
+    padding: 15px 20px;
+    flex-grow: 1;
+  }
+  .product-info h3 {
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #4831d4;
+    outline: none;
+  }
+  .product-info p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 12px;
+    min-height: 48px;
+    outline: none;
+  }
+  .price {
+    font-weight: 700;
+    color: #6c63ff;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  .actions {
+    padding: 0 20px 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .actions button {
+    padding: 8px 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    flex: 1;
+    margin: 0 5px;
+  }
+  .btn-buy {
+    background: #4caf50;
+    color: white;
+  }
+  .btn-buy:hover {
+    background: #388e3c;
+  }
+  .btn-sell {
+    background: #f44336;
+    color: white;
+  }
+  .btn-sell:hover {
+    background: #ba000d;
+  }
+
+  /* 3 dot menu button */
+  .menu-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .menu-btn span {
+    width: 6px;
+    height: 6px;
+    background: #4831d4;
+    border-radius: 50%;
+    display: block;
+  }
+
+  /* Dropdown menu */
+  .dropdown-menu {
+    position: absolute;
+    top: 42px;
+    right: 12px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgb(0 0 0 / 0.15);
+    min-width: 140px;
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+  }
+  .dropdown-menu.show {
+    display: flex;
+  }
+  .dropdown-menu button {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    width: 100%;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #4831d4;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+  }
+  .dropdown-menu button:hover {
+    background: #6c63ff22;
+  }
+
+  /* Favourites highlight */
+  .favourite {
+    border: 3px solid #ff4081 !important;
+    box-shadow: 0 0 12px #ff4081aa !important;
+  }
+
+  /* Footer */
+  footer {
+    background: rgba(72, 49, 212, 0.9);
+    color: white;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    main {
+      margin: 1.5rem 15px 80px;
+    }
+    .products {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mastan's Mewo Gang</h1>
+  <p>Your trusted cat supplies marketplace</p>
+</header>
+
+<main>
+
+  <form id="addProductForm">
+    <h2>Add New Product</h2>
+    <label for="productName">Product Name</label>
+    <input type="text" id="productName" placeholder="Ex: Premium Cat Food" required />
+
+    <label for="productPrice">Price (৳)</label>
+    <input type="number" id="productPrice" min="0" placeholder="Ex: 250" required />
+
+    <label for="productDesc">Description</label>
+    <textarea id="productDesc" rows="3" placeholder="Brief description" required></textarea>
+
+    <label for="productImage">Image URL</label>
+    <input type="url" id="productImage" placeholder="Ex: https://example.com/catfood.jpg" required />
+
+    <button type="submit">Add Product</button>
+  </form>
+
+  <section class="products" id="productList">
+    <!-- Products appear here -->
+  </section>
+
+</main>
+
+<footer>
+  Contact us: <a href="mailto:cattitudevibes90@gmail.com" style="color:#ff80ab; text-decoration:none;">cattitudevibes90@gmail.com</a> | Location: Savar, Dhaka
+</footer>
+
+<script>
+  const form = document.getElementById('addProductForm');
+  const productList = document.getElementById('productList');
+
+  let products = [];
+
+  // Track dropdown open state
+  let openDropdownIndex = null;
+
+  function createProductCard(product, index) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    if(product.isFavourite) card.classList.add('favourite');
+
+    card.innerHTML = `
+      <div class="product-image" style="background-image: url('${product.image}');"></div>
+      <button class="menu-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="dropdown-menu" aria-label="Product menu">
+        <button class="fav-btn">${product.isFavourite ? 'Remove from Favourites' : 'Add to Favourites'}</button>
+        <button class="edit-btn">Edit</button>
+        <button class="remove-btn">Remove</button>
+      </div>
+      <div class="product-info">
+        <h3 contenteditable="false" class="editable" data-index="${index}" data-field="name">${product.name}</h3>
+        <p contenteditable="false" class="editable" data-index="${index}" data-field="desc">${product.description}</p>
+        <div class="price" contenteditable="false" data-index="${index}" data-field="price">৳${product.price}</div>
+      </div>
+      <div class="actions">
+        <button class="btn-buy" onclick="alert('Thanks for buying ${product.name}!')">Buy</button>
+      </div>
+    `;
+
+    // Menu toggle
+    const menuBtn = card.querySelector('.menu-btn');
+    const dropdown = card.querySelector('.dropdown-menu');
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if(openDropdownIndex === index){
+        dropdown.classList.remove('show');
+        openDropdownIndex = null;
+      } else {
+        closeAllDropdowns();
+        dropdown.classList.add('show');
+        openDropdownIndex = index;
+      }
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', () => {
+      closeAllDropdowns();
+    });
+
+    // Favourites toggle
+    const favBtn = card.querySelector('.fav-btn');
+    favBtn.addEventListener('click', () => {
+      product.isFavourite = !product.isFavourite;
+      renderProducts();
+    });
+
+    // Remove product
+    const removeBtn = card.querySelector('.remove-btn');
+    removeBtn.addEventListener('click', () => {
+      if(confirm(`Are you sure you want to remove "${product.name}"?`)){
+        products.splice(index, 1);
+        renderProducts();
+      }
+    });
+
+    // Edit product inline
+    const editBtn = card.querySelector('.edit-btn');
+    let editing = false;
+    editBtn.addEventListener('click', () => {
+      editing = !editing;
+      const nameEl = card.querySelector('h3.editable');
+      const descEl = card.querySelector('p.editable');
+      const priceEl = card.querySelector('.price');
+      if(editing){
+        editBtn.textContent = 'Save';
+        nameEl.contentEditable = 'true';
+        descEl.contentEditable = 'true';
+        priceEl.contentEditable = 'true';
+        nameEl.focus();
+      } else {
+        editBtn.textContent = 'Edit';
+        nameEl.contentEditable = 'false';
+        descEl.contentEditable = 'false';
+        priceEl.contentEditable = 'false';
+        // Save changes
+        product.name = nameEl.innerText.trim();
+        product.description = descEl.innerText.trim();
+        product.price = priceEl.innerText.replace(/[^\d]/g, '');
+        renderProducts();
+      }
+    });
+
+    return card;
+  }
+
+  function closeAllDropdowns() {
+    document.querySelectorAll('.dropdown-menu.show').forEach(menu => menu.classList.remove('show'));
+    openDropdownIndex = null;
+  }
+
+  function renderProducts() {
+    productList.innerHTML = '';
+    products.forEach((product, index) => {
+      const card = createProductCard(product, index);
+      productList.appendChild(card);
+    });
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('productName').value.trim();
+    const price = document.getElementById('productPrice').value.trim();
+    const description = document.getElementById('productDesc').value.trim();
+    const image = document.getElementById('productImage').value.trim();
+
+    if(name && price && description && image){
+      products.push({name, price, description, image, isFavourite:false});
+      renderProducts();
+      form.reset();
+    } else {
+      alert('Please fill all fields!');
+    }
+  });
+
+  // Initialize with sample products
+  products = [
+    {
+      name: "Premium Cat Food",
+      price: "350",
+      description: "High quality nutritious food for your feline friend.",
+      image: "https://placekitten.com/400/300",
+      isFavourite: false
+    },
+    {
+      name: "Cat Toy Set",
+      price: "120",
+      description: "Fun and safe toys to keep your cat active.",
+      image: "https://placekitten.com/401/300",
+      isFavourite: false
+    },
+    {
+      name: "Comfy Cat Bed",
+      price: "900",
+      description: "Soft and cozy bed for your cat to relax.",
+      image: "https://placekitten.com/402/300",
+      isFavourite: true
+    }
+  ];
+  renderProducts();
+
+</script>
+
+</body>
+</html>
